@@ -17,15 +17,18 @@ document.querySelectorAll(".column").forEach(column => {
         const taskId = draggedTask.dataset.id;
         const newStatus = column.dataset.status;
 
-        fetch("/Home/UpdateStatus", {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                id: taskId,
-                status: newStatus
-            })
+        const tasks = Array.from(column.querySelectorAll(".task"));
+
+        tasks.forEach((task, index) => {
+            fetch("/Home/UpdateOrder", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    id: task.dataset.id,
+                    status: column.dataset.status,
+                    order: index
+                })
+            });
         });
     });
 });

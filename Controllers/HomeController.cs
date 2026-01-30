@@ -16,7 +16,7 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index()
     {
-        if (!await _context.Tasks.AnyAsync())
+        /*if (!await _context.Tasks.AnyAsync())
         {
             _context.Tasks.AddRange(
                 new TaskItem { Title = "Criar projeto", Status = "todo" },
@@ -24,23 +24,27 @@ public class HomeController : Controller
             );
 
             await _context.SaveChangesAsync();
-        }
+        }*/
 
 
-        var tasks = await _context.Tasks.ToListAsync();
+        var tasks = await _context.Tasks
+            .OrderBy(t => t.Status)
+            .ThenBy(t => t.Order)
+            .ToListAsync();
+
         return View(tasks);
     }
 
     [HttpPut]
-    public async Task<IActionResult> UpdateStatus([FromBody] TaskItem updated)
+    public async Task<IActionResult> UpdateOrder([FromBody] TaskItem updated)
     {
         var task = await _context.Tasks.FindAsync(updated.Id);
-        if (task == null)
-            return NotFound();
+        if (task == null) return NotFound();
 
         task.Status = updated.Status;
-        await _context.SaveChangesAsync();
+        task.Order = updated.Order;
 
+        await _context.SaveChangesAsync();
         return Ok();
     }
 }

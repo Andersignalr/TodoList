@@ -28,6 +28,10 @@ public class TaskController : Controller
         if (!ModelState.IsValid)
             return View(task);
 
+        task.Order = await _context.Tasks
+            .Where(t => t.Status == task.Status)
+            .MaxAsync(t => (int?)t.Order) ?? 0 + 1;
+
         _context.Tasks.Add(task);
         await _context.SaveChangesAsync();
         return RedirectToAction("Index", "Home");
