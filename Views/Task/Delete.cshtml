@@ -1,0 +1,11 @@
+﻿@model TodoList.Web.Models.TaskItem
+
+<h2>Excluir Tarefa</h2>
+
+<p>Tem certeza que deseja excluir <strong>@Model.Title</strong>?</p>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Excluir</button>
+    <a asp-controller="Home" asp-action="Index">Cancelar</a>
+</form>

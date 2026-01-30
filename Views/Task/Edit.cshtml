@@ -1,0 +1,24 @@
+﻿@model TodoList.Web.Models.TaskItem
+
+<h2>Editar Tarefa</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>Título</label>
+        <input asp-for="Title" />
+        <span asp-validation-for="Title"></span>
+    </div>
+
+    <div>
+        <label>Status</label>
+        <select asp-for="Status">
+            <option value="todo">A Fazer</option>
+            <option value="doing">Em Progresso</option>
+            <option value="done">Concluído</option>
+        </select>
+    </div>
+
+    <button type="submit">Salvar</button>
+</form>

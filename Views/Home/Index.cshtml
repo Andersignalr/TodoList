@@ -1,0 +1,52 @@
+﻿@model List<TodoList.Web.Models.TaskItem>
+<a asp-controller="Task" asp-action="Create">+ Nova Tarefa</a>
+
+
+<div class="board">
+    <div class="column" data-status="todo">
+        <h3>A Fazer</h3>
+        @foreach (var task in Model.Where(t => t.Status == "todo"))
+        {
+            <div class="task" draggable="true" data-id="@task.Id">
+                @task.Title
+                <div class="actions">
+                    <a asp-controller="Task" asp-action="Edit" asp-route-id="@task.Id">✏️</a>
+                    <a asp-controller="Task" asp-action="Delete" asp-route-id="@task.Id">🗑️</a>
+                </div>
+            </div>
+
+        }
+    </div>
+
+    <div class="column" data-status="doing">
+        <h3>Em Progresso</h3>
+        @foreach (var task in Model.Where(t => t.Status == "doing"))
+        {
+            <div class="task" draggable="true" data-id="@task.Id">
+                @task.Title
+                <div class="actions">
+                    <a asp-controller="Task" asp-action="Edit" asp-route-id="@task.Id">✏️</a>
+                    <a asp-controller="Task" asp-action="Delete" asp-route-id="@task.Id">🗑️</a>
+                </div>
+            </div>
+
+        }
+    </div>
+
+    <div class="column" data-status="done">
+        <h3>Concluído</h3>
+        @foreach (var task in Model.Where(t => t.Status == "done"))
+        {
+            <div class="task" draggable="true" data-id="@task.Id">
+                @task.Title
+                <div class="actions">
+                    <a asp-controller="Task" asp-action="Edit" asp-route-id="@task.Id">✏️</a>
+                    <a asp-controller="Task" asp-action="Delete" asp-route-id="@task.Id">🗑️</a>
+                </div>
+            </div>
+
+        }
+    </div>
+</div>
+
+<script src="~/js/board.js"></script>
